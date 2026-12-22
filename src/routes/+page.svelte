@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import AddressForm from '$lib/components/AddressForm.svelte';
-	import MapView from '$lib/components/MapView.svelte';
-	import PoiList from '$lib/components/PoiList.svelte';
+	import AddressForm from '#lib/components/AddressForm.svelte';
+	import MapView from '#lib/components/MapView.svelte';
+	import PoiList from '#lib/components/PoiList.svelte';
 	import type {
 		Coordinates,
 		GeocodedAddress,
@@ -12,7 +12,7 @@
 		MidpointResult,
 		PointOfInterest,
 		RouteInfo
-	} from '$lib/types';
+	} from '#lib/types.ts';
 
 	let loading = $state(false);
 	let error = $state<string | null>(null);
@@ -86,7 +86,7 @@
 			currentMode = result.mode;
 
 			// Update URL bar without navigation
-			const newUrl = new URL($page.url);
+			const newUrl = new URL(page.url.href);
 			newUrl.searchParams.set('a', addressA);
 			newUrl.searchParams.set('b', addressB);
 			newUrl.searchParams.set('mode', mode);
@@ -105,7 +105,7 @@
 
 	// Auto-run from URL params on page load
 	onMount(() => {
-		const params = $page.url.searchParams;
+		const params = page.url.searchParams;
 		const a = params.get('a');
 		const b = params.get('b');
 		if (a && b) {

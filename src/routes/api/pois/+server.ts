@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { findNearbyPois } from '$lib/overpass';
+import { findNearbyPois } from '#lib/overpass.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const lat = parseFloat(url.searchParams.get('lat') || '');

@@ -1,16 +1,16 @@
 import type { Coordinates, RouteInfo } from './types';
 import { decodePolyline, findTemporalMidpoint } from './route-utils';
-import { env } from '$env/dynamic/private';
+import { GOOGLE_MAPS_API_KEY } from '$app/env/private';
 
 export function isGoogleRoutesAvailable(): boolean {
-	return !!env.GOOGLE_MAPS_API_KEY;
+	return !!GOOGLE_MAPS_API_KEY;
 }
 
 export async function findDriveTimeMidpointWithTraffic(
 	a: Coordinates,
 	b: Coordinates
 ): Promise<{ midpoint: Coordinates; route: RouteInfo }> {
-	const apiKey = env.GOOGLE_MAPS_API_KEY;
+	const apiKey = GOOGLE_MAPS_API_KEY;
 	if (!apiKey) {
 		throw new Error('Google Maps API key not configured. Set GOOGLE_MAPS_API_KEY in .env');
 	}

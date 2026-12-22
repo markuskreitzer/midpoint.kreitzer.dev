@@ -1,11 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { geocode } from '$lib/nominatim';
-import { calculateMidpoint } from '$lib/geo';
-import { findDriveTimeMidpoint } from '$lib/osrm';
-import { findDriveTimeMidpointWithTraffic, isGoogleRoutesAvailable } from '$lib/google-routes';
-import { findNearbyPois } from '$lib/overpass';
-import type { MidpointMode, MidpointResult } from '$lib/types';
+import { geocode } from '#lib/nominatim.ts';
+import { calculateMidpoint } from '#lib/geo.ts';
+import { findDriveTimeMidpoint } from '#lib/osrm.ts';
+import { findDriveTimeMidpointWithTraffic, isGoogleRoutesAvailable } from '#lib/google-routes.ts';
+import { findNearbyPois } from '#lib/overpass.ts';
+import type { MidpointMode, MidpointResult } from '#lib/types.ts';
 
 const VALID_MODES: MidpointMode[] = ['geometric', 'drivetime', 'drivetime-traffic'];
 
