@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { PointOfInterest } from '$lib/types';
+	import type { PointOfInterest } from '#lib/types.ts';
 
 	interface Props {
 		pois: PointOfInterest[];

@@ -1,9 +1,19 @@
 <script lang="ts">
-	import { dev } from '$app/environment';
-	import { injectAnalytics } from '@vercel/analytics/sveltekit';
+	import { browser, dev } from '$app/env';
+	import { page } from '$app/state';
+	import { inject, pageview } from '@vercel/analytics';
 	import '../app.css';
 
-	injectAnalytics({ mode: dev ? 'development' : 'production' });
+	if (browser) {
+		inject({
+			mode: dev ? 'development' : 'production',
+			disableAutoTrack: true,
+			framework: 'sveltekit'
+		});
+	}
+	$effect(() => {
+		if (page.route.id) pageview({ route: page.route.id, path: page.url.pathname });
+	});
 
 	let { children } = $props();
 </script>

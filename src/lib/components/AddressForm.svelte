@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { MidpointMode } from '$lib/types';
+	import type { MidpointMode } from '#lib/types.ts';
 
 	interface Props {
 		onsubmit: (addressA: string, addressB: string, mode: MidpointMode, radius: number) => void;

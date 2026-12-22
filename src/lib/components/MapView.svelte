@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import type { Coordinates } from '$lib/types';
+	import { browser } from '$app/env';
+	import type { Coordinates } from '#lib/types.ts';
 	import type L from 'leaflet';
 
 	interface MarkerData {
